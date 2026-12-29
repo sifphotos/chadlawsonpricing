@@ -339,13 +339,13 @@ h4{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.01em;margin-
 .g-soon .acts{margin-top:26px}
 body{word-spacing:.05em}
 .nav{align-items:center}
-.nav .g-build{background:var(--rust);color:#fff;padding:11px 18px;margin-left:6px;transition:background .2s}
-.nav .g-build:hover{background:#8f2a16}
-.g-ev,.solo .g-build{display:none}
+.g-ev{display:none}
+.g-or{text-align:center;font-size:17px;margin:clamp(26px,3vw,40px) 0 34px}
+.g-or a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.g-or a:hover{color:var(--rust)}
 .solo .g-ev{display:inline}
 .solo main>:not(#build),.solo .foot,.solo #build>.sub,.solo #build>.menu{display:none}
 .solo #build{margin-top:0;padding-top:clamp(28px,4vw,56px)}
-.g-pre a{color:var(--rust);font-weight:700}
 /* rust as the one accent on the full page too */
 .cats a:hover{color:var(--rust)}
 .tot,.presets button.on,.presets button:hover,.tog[aria-pressed=true],.est .step button:hover{background:var(--rust);border-color:var(--rust)}
@@ -359,11 +359,8 @@ body{word-spacing:.05em}
  .g-v-start{margin-top:0}
  .g-v-start .g-q{margin-bottom:14px}
  .g-pre{margin-bottom:22px}
- .top:has(.g-build){row-gap:14px}
- .nav{display:contents}
- .nav a:not(.g-build){font-size:16px}
- .nav .g-build{order:9;flex:1 0 100%;margin:0;text-align:center;font-size:18px;padding:13px}
- .deep .g-build{display:none}
+ .nav a{font-size:16px}
+ .g-or{font-size:16px;margin:28px 0 24px}
  .solo .nav{display:flex;flex:1 0 100%;justify-content:space-between}
  .g-two .g-tile b{font-size:30px;margin-top:12px}
  .g-two .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
@@ -390,7 +387,7 @@ body{word-spacing:.05em}
 <div class="wrap" id="guide">
   <header class="top">
     <a class="mark" href="https://chadlawson.photos"><b>chad</b><span>lawson</span></a>
-    <nav class="nav" aria-label="guide"><a href="#start" id="g-over" hidden>start over</a><a href="#everything" id="g-all">see everything</a><a href="#custom" class="g-build">build your own custom quote now <span aria-hidden="true">&rarr;</span></a></nav>
+    <nav class="nav" aria-label="guide"><a href="#start" id="g-over" hidden>start over</a><a href="#everything" id="g-all">see everything</a></nav>
   </header>
   <main id="g-main" tabindex="-1"></main>
 </div>
@@ -399,7 +396,7 @@ body{word-spacing:.05em}
   <header class="top">
     <a class="mark" href="https://chadlawson.photos"><b>chad</b><span>lawson</span></a>
     <nav class="nav" aria-label="site">
-      <a href="#start">help me choose</a><a href="#everything" class="g-ev">see everything</a><a href="#custom" class="g-build">build your own custom quote now <span aria-hidden="true">&rarr;</span></a>
+      <a href="#start">help me choose</a><a href="#everything" class="g-ev">see everything</a>
     </nav>
   </header>
 
@@ -642,9 +639,9 @@ body{word-spacing:.05em}
   var row=function(attr,name,blurb,right){return '<button type="button" class="g-row" '+attr+'><span class="name">'+name+'</span>'+(blurb?'<span class="blurb">'+blurb+'</span>':'')+(right||'')+'<span class="go" aria-hidden="true">&rarr;</span></button>'};
 
   var V={
-    start:function(){return '<p class="g-hi">hello, welcome to chad lawson\'s pricing guide. let\'s figure out the right package and pricing for you.</p><h1 class="g-q">what are we shooting?</h1><p class="g-hi g-pre">choose personal or brand to see my premade packages for each. want something different? <a href="#custom">build your own</a>.</p><div class="g-two">'+
+    start:function(){return '<p class="g-hi">hello, welcome to chad lawson\'s pricing guide. let\'s figure out the right package and pricing for you.</p><h1 class="g-q">what are we shooting?</h1><p class="g-hi g-pre">choose personal or brand to see my premade packages for each.</p><div class="g-two">'+
       '<button type="button" class="g-tile" data-who="personal"><img src="img/personal-5.jpg" alt="" style="object-position:50% 0"><b>personal shoot.<span aria-hidden="true">&rarr;</span></b><small>birthday, brand ambassador (savage x fenty, fashion nova + more), personal branding, portfolio</small></button>'+
-      '<button type="button" class="g-tile" data-who="brand"><img src="img/brand-4.jpg" alt="" style="object-position:50% 0"><b>brand shoot.<span aria-hidden="true">&rarr;</span></b><small>brand campaign (fashion, hair, beauty + more), ecom, music artist</small></button></div>'},
+      '<button type="button" class="g-tile" data-who="brand"><img src="img/brand-4.jpg" alt="" style="object-position:50% 0"><b>brand shoot.<span aria-hidden="true">&rarr;</span></b><small>brand campaign (fashion, hair, beauty + more), ecom, music artist</small></button></div><p class="g-or"><a href="#custom">or build your own custom quote <span aria-hidden="true">&rarr;</span></a></p>'},
     type:function(){return back+'<h1 class="g-q">'+(s.who==='personal'?"what's it for?":'what kind of brand?')+'</h1><div class="g-list">'+TYPES[s.who].map(function(t){return row('data-type="'+t[0]+'"',t[1],t[3],t[2]?'':'<span class="soon">coming soon</span>')}).join('')+'</div>'},
     maternity:function(){return back+'<div class="g-soon"><img src="img/natural-4.jpg" alt="maternity portrait in black lace"><div><h1 class="g-q" style="margin-bottom:20px">maternity is coming soon.</h1><p class="intro">my maternity shoots are fully creative directed, not traditional. i\'m still building the package, so check back soon.</p><p class="small" style="margin-top:14px">looking for a traditional maternity session? i\'m not the right fit for that one.</p><div class="acts"><button type="button" class="cta" data-back>see other personal shoots</button></div></div></div>'},
     size:function(){return back+'<h1 class="g-q">how big is it?</h1>'+(s.type==='ambassador'?'<p class="g-hi">this pricing is for one person, just you.</p>':'')+'<div class="g-list">'+sizes().map(function(z,i){return row('data-size="'+i+'"',z[1],z[2])}).join('')+'</div>'},

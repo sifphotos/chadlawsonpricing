@@ -99,13 +99,13 @@
 .g-soon .acts{margin-top:26px}
 body{word-spacing:.05em}
 .nav{align-items:center}
-.nav .g-build{background:var(--rust);color:#fff;padding:11px 18px;margin-left:6px;transition:background .2s}
-.nav .g-build:hover{background:#8f2a16}
-.g-ev,.solo .g-build{display:none}
+.g-ev{display:none}
+.g-or{text-align:center;font-size:17px;margin:clamp(26px,3vw,40px) 0 34px}
+.g-or a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.g-or a:hover{color:var(--rust)}
 .solo .g-ev{display:inline}
 .solo main>:not(#build),.solo .foot,.solo #build>.sub,.solo #build>.menu{display:none}
 .solo #build{margin-top:0;padding-top:clamp(28px,4vw,56px)}
-.g-pre a{color:var(--rust);font-weight:700}
 /* rust as the one accent on the full page too */
 .cats a:hover{color:var(--rust)}
 .tot,.presets button.on,.presets button:hover,.tog[aria-pressed=true],.est .step button:hover{background:var(--rust);border-color:var(--rust)}
@@ -119,11 +119,8 @@ body{word-spacing:.05em}
  .g-v-start{margin-top:0}
  .g-v-start .g-q{margin-bottom:14px}
  .g-pre{margin-bottom:22px}
- .top:has(.g-build){row-gap:14px}
- .nav{display:contents}
- .nav a:not(.g-build){font-size:16px}
- .nav .g-build{order:9;flex:1 0 100%;margin:0;text-align:center;font-size:18px;padding:13px}
- .deep .g-build{display:none}
+ .nav a{font-size:16px}
+ .g-or{font-size:16px;margin:28px 0 24px}
  .solo .nav{display:flex;flex:1 0 100%;justify-content:space-between}
  .g-two .g-tile b{font-size:30px;margin-top:12px}
  .g-two .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
