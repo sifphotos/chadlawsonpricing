@@ -1,5 +1,5 @@
 (function(){
-  var R={time:300,asst:25,light:750,edit:40,ecom:25,gallery:150};           // rates
+  var R={time:300,asst:25,light:750,edit:40,ecom:25,gallery:150,egallery:75};           // rates
   var PK={
     solo:{name:'solo session.',hrs:1.5,ast:0,lt:0,ed:5,why:"just me and you. short, simple, and polished."},
     plus:{name:'solo session plus.',hrs:2.5,ast:0,lt:0,ed:6,why:"a full extra hour, so there's room for more looks and no rushing."},
@@ -30,7 +30,7 @@
   var $=function(i){return document.getElementById(i)},main=$('g-main');
   var s={},first=true;
   var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var fmt=function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US')},hr=function(n){return n+(n===1?' hour':' hours')};
+  var fmt=function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})},hr=function(n){return n+(n===1?' hour':' hours')};
   var type=function(){return TYPES[s.who].filter(function(t){return t[0]===s.type})[0]};
   var back='<button type="button" class="g-back" data-back>&larr; back</button>';
   function quote(){
@@ -38,6 +38,7 @@
     if(s.ast)L.push([s.ast>1?'photo assistants ('+s.ast+')':'photo assistant',(s.ast>1?s.ast+' × ':'')+hr(s.hrs+1)+' × $25. includes setup',s.ast*(s.hrs+1)*R.asst]);
     if(s.lt)L.push(['lighting technician','flat rate for the day',R.light]);
     if(s.fin!=='gallery'&&s.ed){var er=isEc()?R.ecom:R.edit;L.push([isEc()?'ecom edits':'pro edits',s.ed+' × $'+er,s.ed*er])}
+    if(isEc()&&s.eg)L.push(['full gallery add-on',hr(s.hrs)+' × $'+R.egallery,s.hrs*R.egallery]);
     if(s.off)L.push(['starter discount','on me',-s.off]);
     if(s.fin!=='edits')L.push(['full gallery',hr(s.hrs)+' × $150',s.hrs*R.gallery]);
     return {L:L,t:L.reduce(function(a,l){return a+l[2]},0)};
@@ -68,7 +69,7 @@
     quote:function(){
       var ty=type(),others=s.who==='personal'?['solo','plus']:isEc()?EC:['solo','essentials','elevated','full'];
       return back+'<div class="g-res"><div class="g-card" id="g-card"></div><div class="g-side">'+
-        (isEc()?'<div><h2>what you\'re getting.</h2><p class="g-note">clean, standard ecom on a plain background. no campaign or creative shots.</p><h3>every ecom edit includes</h3><ul class="plain"><li>color, plus light blemish and skin touch-ups</li><li>background cleanup</li><li>light wrinkle removal on the clothes</li></ul><button type="button" class="g-link" data-ec="0">want creative shots too? see brand packages &rarr;</button></div>':'<div><h2>your photos.</h2><div class="g-seg" role="group" aria-label="how your photos come back">'+[['edits','a few, perfected'],['gallery','light touch'],['both','both']].map(function(f){return '<button type="button" data-set="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><p class="fine" id="g-tip"></p></div>'+
+        (isEc()?'<div><h2>what you\'re getting.</h2><p class="g-note">clean, standard ecom on a plain background. no campaign or creative shots.</p><h3>every ecom edit includes</h3><ul class="plain"><li>color, plus light blemish and skin touch-ups</li><li>background cleanup</li><li>light wrinkle removal on the clothes</li></ul><button type="button" class="g-link" data-ec="0">want creative shots too? see brand packages &rarr;</button></div><div><h2>want every photo?</h2><div class="g-seg" role="group" aria-label="full gallery add-on"><button type="button" data-eg="0">just my edits</button><button type="button" data-eg="1">add the gallery<small id="g-egp"></small></button></div><p class="fine">every good photo with a light edit, on top of your ecom edits. $75 per hour of your shoot. background cleanup and wrinkle removal are only on your ecom edits.</p></div>':'<div><h2>your photos.</h2><div class="g-seg" role="group" aria-label="how your photos come back">'+[['edits','a few, perfected'],['gallery','light touch'],['both','both']].map(function(f){return '<button type="button" data-set="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><p class="fine" id="g-tip"></p></div>'+
         '<div id="g-look"><h2>pick a look.</h2><div class="g-seg" role="group" aria-label="retouch style"><button type="button" data-look="flawless">flawless<small>smooth, perfect skin</small></button><button type="button" data-look="natural">natural<small>real skin texture</small></button></div></div>')+
         '<div><h2><label for="g-note">add a note.</label></h2><textarea id="g-note" placeholder="your idea, date, or any questions">'+esc(s.note||'')+'</textarea><div class="acts"><a class="cta" id="g-send" href="mailto:booking@chadlawson.info">send it to chad <span aria-hidden="true">&rarr;</span></a><button type="button" class="cta alt" id="g-copy">copy it</button></div><p class="fine">opens an email to booking@chadlawson.info. nothing is booked yet.</p></div></div></div>'+
         '<h2 class="g-h">from my work.</h2><div class="g-ex">'+ty[2].map(function(i){return '<img src="img/'+i+'.jpg" alt="example from chad\'s work" loading="lazy">'}).join('')+'</div>'+
@@ -81,6 +82,7 @@
     var open=[].map.call(c.querySelectorAll('details'),function(d){return d.open}),q=quote(),p=PK[s.pk],cu=custom();
     var get=[hr(s.hrs)+' with me'+(s.ast?', '+s.ast+(s.ast>1?' assistants':' assistant'):'')+(s.lt?', and a lighting tech':'')];
     if(s.fin!=='gallery'&&s.ed)get.push(s.ed+(s.ed===1?' photo':' photos')+(isEc()?' with ecom edits':' fully retouched'));
+    if(isEc()&&s.eg)get.push('plus every good photo, lightly edited');
     if(s.fin!=='edits')get.push('every good photo, lightly cleaned up');
     if(s.ast&&s.hrs>=3)get.push('behind the scenes photos + 4k video');
     get.push('a planning call before we shoot');
@@ -92,7 +94,7 @@
     c.querySelectorAll('details').forEach(function(d,i){d.open=!!open[i]});
     document.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===s.fin)});
     document.querySelectorAll('[data-look]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===s.look)});
-    if(!isEc()){$('g-tip').textContent=TIP[s.fin];$('g-look').hidden=s.fin==='gallery'}
+    if(isEc()){$('g-egp').textContent='+'+fmt(s.hrs*R.egallery);document.querySelectorAll('[data-eg]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.eg===(s.eg?1:0))})}else{$('g-tip').textContent=TIP[s.fin];$('g-look').hidden=s.fin==='gallery'}
     var o=$('g-others');o.innerHTML=o.dataset.all.split(',').filter(function(k){return k!==s.pk||cu}).map(function(k){var x=PK[k];return row('data-pk="'+k+'"',x.name,(isEc()?x.ed+' photos, ':'')+hr(x.hrs)+(x.ast?', '+x.ast+(x.ast>1?' assistants':' assistant'):', just me')+(x.lt?', lighting tech':''),'<b class="price">'+fmt(priceOf(k))+'</b>')}).join('');
     msg();
   }
@@ -122,11 +124,12 @@
     if('back' in d)history.back();
     else if(d.sl){var t=b.parentNode.querySelector('.g-track'),n=t.children.length,k=(Math.round(t.scrollLeft/t.clientWidth)+ +d.sl+n)%n;t.scrollTo({left:k*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
     else if(d.who){s.who=d.who;go('type')}
-    else if(d.type){s.type=d.type;s.mix=0;s.pk='';go(d.type==='maternity'||d.type==='ecom'?d.type:'size')}
+    else if(d.type){s.type=d.type;s.mix=0;s.eg=0;s.pk='';go(d.type==='maternity'||d.type==='ecom'?d.type:'size')}
     else if(d.ec){s.mix=d.ec==='0';s.pk='';s.fin='';go('size')}
     else if(d.size){var z=sizes()[+d.size];if(z[0]==='brand'){s={who:'brand'};go('type');return}use(z[0]);s.unsure=z[3];s.picked=0;if(isEc()){s.fin='edits';s.look='';go('quote')}else go('photos')}
     else if(d.fin){s.fin=d.fin;go('quote')}
     else if(d.set){s.fin=d.set;if(!s.ed)s.ed=PK[s.pk].ed;card()}
+    else if(d.eg){s.eg=+d.eg;card()}
     else if(d.look){s.look=s.look===d.look?'':d.look;card()}
     else if(d.pk){use(d.pk);s.picked=1;card();scrollTo({top:0,behavior:'smooth'})}
     else if(d.adj||'lt' in d){
