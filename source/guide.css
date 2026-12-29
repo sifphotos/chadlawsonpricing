@@ -1,6 +1,6 @@
 /* ---------- the guide ---------- */
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-wdth-italic.woff2) format("woff2")}
-:root{--rust:#b3381f;--rust-lit:#e06a52}
+:root{--rust:#b3381f;--rust-lit:#e06a52;--tint:#f4f0ec}
 [hidden]{display:none!important}
 #guide{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 #g-main{flex:1;outline:0;padding-top:clamp(28px,5vw,64px)}
@@ -21,13 +21,29 @@
 .g-tile small{font-size:16px;margin-top:8px}
 @media (hover:hover){.g-tile:hover b,.g-row:hover .name{color:var(--rust)}}
 .g-tile:focus-visible,.g-row:focus-visible,.g-back:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
-.g-list{border-bottom:1px solid #000}
-.g-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:6px 24px;padding:20px 0;border-top:1px solid #000}
+.g-list{display:grid;gap:10px}
+.g-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:6px 24px;padding:18px 18px 18px 24px;background:var(--tint);border:1px solid #d9d2cb;border-radius:12px;transition:border-color .2s}
 .g-row .name{flex:1 1 0}
 .g-row .blurb{flex:1 1 0}
 .g-row .soon{font-size:15px;font-weight:700;color:var(--rust)}
-.g-row .go{font-size:26px;line-height:1;transition:transform .25s var(--ease)}
-.g-row:hover .go{transform:translateX(6px)}
+/* every choice is a tinted card with a solid rust button */
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--rust);color:#fff;font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em;padding:15px 20px;border-radius:8px;white-space:nowrap;transition:background .2s}
+.g-row .g-btn{min-width:122px}
+.g-one{font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--rust);margin-bottom:16px}
+.g-sm{font-size:16px;font-weight:700;color:var(--rust);margin:-6px 0 12px}
+.g-cap,.g-pick{background:var(--tint)}
+.g-cap{display:block;padding:18px 20px 20px}
+.g-cap .g-btn,.g-pick .g-btn{display:flex;margin-top:18px}
+.g-two .g-tile,.g-three .g-tile{border:1px solid #d9d2cb;border-radius:12px;overflow:hidden;background:var(--tint)}
+.g-two{align-items:stretch}
+.g-two .g-tile{display:flex;flex-direction:column}
+.g-two .g-cap{flex:1;display:flex;flex-direction:column}
+.g-two .g-cap .g-btn{margin-top:auto}
+.g-two .g-cap small{margin-bottom:18px}
+.g-two .g-cap b{margin-top:0}
+.g-three .g-pick{padding:18px 20px 20px}
+.g-three .g-pick b{margin-top:0}
+@media (hover:hover){.g-row:hover,.g-two .g-tile:hover,.g-three .g-tile:hover{border-color:var(--rust)}.g-row:hover .g-btn,.g-tile:hover .g-btn{background:#8f2a16}}
 .g-three{align-items:start;display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:clamp(10px,1.4vw,22px)}
 .g-three .g-tile{cursor:default}
 .g-sl{position:relative}
@@ -134,20 +150,20 @@ body{word-spacing:.05em}
  .nav a{font-size:16px}
  .g-or{font-size:16px;margin:28px 0 24px}
  .solo .nav{display:flex;flex:1 0 100%;justify-content:space-between}
- .g-two .g-tile b{font-size:30px;margin-top:12px}
+ .g-two .g-tile b{font-size:30px;margin-top:0}
  .g-two .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
  .g-row .soon{order:3;flex-basis:100%}
- .g-row{flex-wrap:wrap;padding:18px 0}
- .g-row .name{font-size:29px;flex:1 1 70%}
+ .g-row{flex-wrap:wrap;padding:16px}
+ .g-row .name{font-size:26px;flex:1 1 0}
  .g-row .blurb{flex-basis:100%;order:3}
- .g-row .go{order:2}
- .g-row .price{order:1;min-width:0;font-size:27px}
- .g-row:has(.price) .name{flex:1 1 0;font-size:26px}
+ .g-row .g-btn{order:2;min-width:0;font-size:16px;padding:14px 15px}
+ .g-row .price{order:1;min-width:0;font-size:23px}
+ .g-row:has(.price) .name{flex:1 1 0;font-size:22px}
  .g-row{column-gap:12px}
  .g-best{min-height:0}
  .g-three{grid-template-columns:1fr;gap:26px}
  .g-slide{height:auto;aspect-ratio:5/4}
- .g-three .g-tile b{font-size:28px;margin-top:12px}
+ .g-three .g-tile b{font-size:28px;margin-top:0}
  .g-three .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
  .g-ex{grid-template-columns:1fr 1fr}
  .g-ecm{grid-template-columns:1fr 1fr}

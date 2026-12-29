@@ -240,7 +240,7 @@ h4{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.01em;margin-
 @media (min-width:721px){.cmp .m{display:none}}
 /* ---------- the guide ---------- */
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-wdth-italic.woff2) format("woff2")}
-:root{--rust:#b3381f;--rust-lit:#e06a52}
+:root{--rust:#b3381f;--rust-lit:#e06a52;--tint:#f4f0ec}
 [hidden]{display:none!important}
 #guide{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 #g-main{flex:1;outline:0;padding-top:clamp(28px,5vw,64px)}
@@ -261,13 +261,29 @@ h4{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.01em;margin-
 .g-tile small{font-size:16px;margin-top:8px}
 @media (hover:hover){.g-tile:hover b,.g-row:hover .name{color:var(--rust)}}
 .g-tile:focus-visible,.g-row:focus-visible,.g-back:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
-.g-list{border-bottom:1px solid #000}
-.g-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:6px 24px;padding:20px 0;border-top:1px solid #000}
+.g-list{display:grid;gap:10px}
+.g-row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:6px 24px;padding:18px 18px 18px 24px;background:var(--tint);border:1px solid #d9d2cb;border-radius:12px;transition:border-color .2s}
 .g-row .name{flex:1 1 0}
 .g-row .blurb{flex:1 1 0}
 .g-row .soon{font-size:15px;font-weight:700;color:var(--rust)}
-.g-row .go{font-size:26px;line-height:1;transition:transform .25s var(--ease)}
-.g-row:hover .go{transform:translateX(6px)}
+/* every choice is a tinted card with a solid rust button */
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--rust);color:#fff;font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em;padding:15px 20px;border-radius:8px;white-space:nowrap;transition:background .2s}
+.g-row .g-btn{min-width:122px}
+.g-one{font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--rust);margin-bottom:16px}
+.g-sm{font-size:16px;font-weight:700;color:var(--rust);margin:-6px 0 12px}
+.g-cap,.g-pick{background:var(--tint)}
+.g-cap{display:block;padding:18px 20px 20px}
+.g-cap .g-btn,.g-pick .g-btn{display:flex;margin-top:18px}
+.g-two .g-tile,.g-three .g-tile{border:1px solid #d9d2cb;border-radius:12px;overflow:hidden;background:var(--tint)}
+.g-two{align-items:stretch}
+.g-two .g-tile{display:flex;flex-direction:column}
+.g-two .g-cap{flex:1;display:flex;flex-direction:column}
+.g-two .g-cap .g-btn{margin-top:auto}
+.g-two .g-cap small{margin-bottom:18px}
+.g-two .g-cap b{margin-top:0}
+.g-three .g-pick{padding:18px 20px 20px}
+.g-three .g-pick b{margin-top:0}
+@media (hover:hover){.g-row:hover,.g-two .g-tile:hover,.g-three .g-tile:hover{border-color:var(--rust)}.g-row:hover .g-btn,.g-tile:hover .g-btn{background:#8f2a16}}
 .g-three{align-items:start;display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:clamp(10px,1.4vw,22px)}
 .g-three .g-tile{cursor:default}
 .g-sl{position:relative}
@@ -374,20 +390,20 @@ body{word-spacing:.05em}
  .nav a{font-size:16px}
  .g-or{font-size:16px;margin:28px 0 24px}
  .solo .nav{display:flex;flex:1 0 100%;justify-content:space-between}
- .g-two .g-tile b{font-size:30px;margin-top:12px}
+ .g-two .g-tile b{font-size:30px;margin-top:0}
  .g-two .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
  .g-row .soon{order:3;flex-basis:100%}
- .g-row{flex-wrap:wrap;padding:18px 0}
- .g-row .name{font-size:29px;flex:1 1 70%}
+ .g-row{flex-wrap:wrap;padding:16px}
+ .g-row .name{font-size:26px;flex:1 1 0}
  .g-row .blurb{flex-basis:100%;order:3}
- .g-row .go{order:2}
- .g-row .price{order:1;min-width:0;font-size:27px}
- .g-row:has(.price) .name{flex:1 1 0;font-size:26px}
+ .g-row .g-btn{order:2;min-width:0;font-size:16px;padding:14px 15px}
+ .g-row .price{order:1;min-width:0;font-size:23px}
+ .g-row:has(.price) .name{flex:1 1 0;font-size:22px}
  .g-row{column-gap:12px}
  .g-best{min-height:0}
  .g-three{grid-template-columns:1fr;gap:26px}
  .g-slide{height:auto;aspect-ratio:5/4}
- .g-three .g-tile b{font-size:28px;margin-top:12px}
+ .g-three .g-tile b{font-size:28px;margin-top:0}
  .g-three .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
  .g-ex{grid-template-columns:1fr 1fr}
  .g-ecm{grid-template-columns:1fr 1fr}
@@ -658,20 +674,21 @@ body{word-spacing:.05em}
   function priceOf(k){var p=PK[k],o={hrs:s.hrs,ast:s.ast,lt:s.lt,ed:s.ed,off:s.off};s.off=p.off||0;s.hrs=p.hrs;s.ast=p.ast;s.lt=p.lt;s.ed=p.ed;var t=quote().t;for(var i in o)s[i]=o[i];return t}
   function use(k){var p=PK[k];s.pk=k;s.off=p.off||0;s.hrs=p.hrs;s.ast=p.ast;s.lt=p.lt;s.ed=p.ed}
   var custom=function(){var p=PK[s.pk];return s.hrs!==p.hrs||s.ast!==p.ast||s.lt!==p.lt};
-  var row=function(attr,name,blurb,right){return '<button type="button" class="g-row" '+attr+'><span class="name">'+name+'</span>'+(blurb?'<span class="blurb">'+blurb+'</span>':'')+(right||'')+'<span class="go" aria-hidden="true">&rarr;</span></button>'};
+  var ar=' <span aria-hidden="true">&rarr;</span>',one='<p class="g-one">choose one to keep going.</p>';
+  var row=function(attr,name,blurb,right,label){return '<button type="button" class="g-row" '+attr+'><span class="name">'+name+'</span>'+(blurb?'<span class="blurb">'+blurb+'</span>':'')+(right||'')+(label===0?'':'<span class="g-btn">'+(label||'choose')+ar+'</span>')+'</button>'};
 
   var V={
-    start:function(){return '<p class="g-hi">hello, welcome to chad lawson\'s pricing guide. let\'s figure out the right package and pricing for you.</p><h1 class="g-q">what are we shooting?</h1><p class="g-hi g-pre">choose personal or brand to see my premade packages for each.</p><div class="g-two">'+
-      '<button type="button" class="g-tile" data-who="personal"><img src="img/personal-5.jpg" alt="" style="object-position:50% 0"><b>personal shoot.<span aria-hidden="true">&rarr;</span></b><small>birthday, brand ambassador (savage x fenty, fashion nova + more), personal branding, portfolio</small></button>'+
-      '<button type="button" class="g-tile" data-who="brand"><img src="img/brand-4.jpg" alt="" style="object-position:50% 0"><b>brand shoot.<span aria-hidden="true">&rarr;</span></b><small>brand campaign (fashion, hair, beauty + more), ecom, music artist</small></button></div><p class="g-or"><a href="#custom">or build your own custom quote <span aria-hidden="true">&rarr;</span></a></p>'},
-    type:function(){return back+'<h1 class="g-q">'+(s.who==='personal'?"what's it for?":'what kind of brand?')+'</h1><div class="g-list">'+TYPES[s.who].map(function(t){return row('data-type="'+t[0]+'"',t[1],t[3],t[2]?'':'<span class="soon">coming soon</span>')}).join('')+'</div>'},
-    ecom:function(){var g=function(a,b,c){for(var o='';a<=b;a++)o+='<img src="img/ecom-'+a+'.jpg" alt="'+c+'">';return o};return back+'<h1 class="g-q">just ecom?</h1><p class="g-hi">this is what you\'re getting: clean, standard ecom on a plain background. no campaign style shots, creative angles, or concepts.</p><p class="g-hi">every ecom edit includes color, light blemish and skin touch-ups, background cleanup, and light wrinkle removal on the clothes.</p><div class="g-ecm">'+g(1,4,'ecom example on a model')+'</div><div class="g-ecf">'+g(5,8,'ecom example, product only')+'</div><div class="g-list">'+row('data-ec="1"',"yes, that's what i need.",'show me ecom pricing')+row('data-ec="0"','i want creative shots too.','show me brand packages')+'</div>'},
+    start:function(){return '<p class="g-hi">hello, welcome to chad lawson\'s pricing guide. let\'s figure out the right package and pricing for you.</p><h1 class="g-q">what are we shooting?</h1><p class="g-one g-pre">choose personal or brand to see my premade packages for each.</p><div class="g-two">'+
+      '<button type="button" class="g-tile" data-who="personal"><img src="img/personal-5.jpg" alt="" style="object-position:50% 0"><span class="g-cap"><b>personal shoot.</b><small>birthday, brand ambassador (savage x fenty, fashion nova + more), personal branding, portfolio</small><span class="g-btn">choose personal'+ar+'</span></span></button>'+
+      '<button type="button" class="g-tile" data-who="brand"><img src="img/brand-4.jpg" alt="" style="object-position:50% 0"><span class="g-cap"><b>brand shoot.</b><small>brand campaign (fashion, hair, beauty + more), ecom, music artist</small><span class="g-btn">choose brand'+ar+'</span></span></button></div><p class="g-or"><a href="#custom">or build your own custom quote <span aria-hidden="true">&rarr;</span></a></p>'},
+    type:function(){return back+'<h1 class="g-q">'+(s.who==='personal'?"what's it for?":'what kind of brand?')+'</h1>'+one+'<div class="g-list">'+TYPES[s.who].map(function(t){return row('data-type="'+t[0]+'"',t[1],t[3],t[2]?'':'<span class="soon">coming soon</span>',t[2]?'':0)}).join('')+'</div>'},
+    ecom:function(){var g=function(a,b,c){for(var o='';a<=b;a++)o+='<img src="img/ecom-'+a+'.jpg" alt="'+c+'">';return o};return back+'<h1 class="g-q">just ecom?</h1><p class="g-hi">this is what you\'re getting: clean, standard ecom on a plain background. no campaign style shots, creative angles, or concepts.</p><p class="g-hi">every ecom edit includes color, light blemish and skin touch-ups, background cleanup, and light wrinkle removal on the clothes.</p><div class="g-ecm">'+g(1,4,'ecom example on a model')+'</div><div class="g-ecf">'+g(5,8,'ecom example, product only')+'</div>'+one+'<div class="g-list">'+row('data-ec="1"',"yes, that's what i need.",'show me ecom pricing')+row('data-ec="0"','i want creative shots too.','show me brand packages')+'</div>'},
     maternity:function(){return back+'<div class="g-soon"><img src="img/natural-4.jpg" alt="maternity portrait in black lace"><div><h1 class="g-q" style="margin-bottom:20px">maternity is coming soon.</h1><p class="intro">my maternity shoots are fully creative directed, not traditional. i\'m still building the package, so check back soon.</p><p class="small" style="margin-top:14px">looking for a traditional maternity session? i\'m not the right fit for that one.</p><div class="acts"><button type="button" class="cta" data-back>see other personal shoots</button></div></div></div>'},
-    size:function(){return back+'<h1 class="g-q">'+(isEc()?'how many photos?':'how big is it?')+'</h1>'+(isEc()?'<p class="g-hi">you can always add more at $25 each.</p>':'')+(s.type==='ambassador'?'<p class="g-hi">this pricing is for one person, just you.</p>':'')+'<div class="g-list">'+sizes().map(function(z,i){return row('data-size="'+i+'"',z[1],z[2])}).join('')+'</div>'},
-    photos:function(){var fussy=s.type==='hair'||s.type==='beauty';return back+'<h1 class="g-q">how do you want your photos?</h1>'+(fussy?'<p class="g-hi">for '+s.type+', i recommend having your favorites fully retouched. the light touch won\'t fix stray hairs or detailed skin.</p>':'')+'<div class="g-three">'+FIN.map(function(f){var n=f[3].length;return '<div class="g-tile">'+
+    size:function(){return back+'<h1 class="g-q">'+(isEc()?'how many photos?':'how big is it?')+'</h1>'+(isEc()?'<p class="g-hi">you can always add more at $25 each.</p>':'')+(s.type==='ambassador'?'<p class="g-hi">this pricing is for one person, just you.</p>':'')+one+'<div class="g-list">'+sizes().map(function(z,i){return row('data-size="'+i+'"',z[1],z[2])}).join('')+'</div>'},
+    photos:function(){var fussy=s.type==='hair'||s.type==='beauty';return back+'<h1 class="g-q">how do you want your photos?</h1>'+(fussy?'<p class="g-hi">for '+s.type+', i recommend having your favorites fully retouched. the light touch won\'t fix stray hairs or detailed skin.</p>':'')+'<p class="g-one">swipe the examples, then choose one to keep going.</p><div class="g-three">'+FIN.map(function(f){var n=f[3].length;return '<div class="g-tile">'+
       '<div class="g-sl"><div class="g-track"'+(n>1?' tabindex="0" role="group" aria-label="'+f[1].replace('.','')+' examples"':'')+'>'+f[3].map(function(p,i){var im=function(q){return '<img src="img/'+q[0]+'.jpg" alt="'+f[1].replace('.','')+' example" style="object-position:'+q[1]+'">'};return '<div class="g-slide">'+(Array.isArray(p[0])?p.map(im).join(''):im(p))+'</div>'}).join('')+'</div>'+
       (n>1?'<button type="button" class="g-ar" data-sl="-1" aria-label="previous example">&lsaquo;</button><button type="button" class="g-ar nx" data-sl="1" aria-label="next example">&rsaquo;</button><span class="g-ct" aria-hidden="true">1 / '+n+'</span>':'')+'</div>'+
-      '<button type="button" class="g-pick" data-fin="'+f[0]+'"><b>'+f[1]+'<span aria-hidden="true">&rarr;</span></b><small>'+f[2]+'</small></button></div>'}).join('')+'</div>'+
+      '<button type="button" class="g-pick" data-fin="'+f[0]+'"><b>'+f[1]+'</b><small>'+f[2]+'</small><span class="g-btn">choose this'+ar+'</span></button></div>'}).join('')+'</div>'+
       '<details class="g-more"><summary>which one fits me?</summary><div class="two"><div><h3>light touch</h3><p class="g-best">best on location, or in a lifestyle scene. the background usually needs no cleanup, so you get a lot more photos and more bang for your buck.</p>'+
       '<div class="g-pics"><img src="img/light-4.jpg" alt="light edit example, patio with a painted screen"><img src="img/light-1.jpg" alt="light edit example, on a sports field"><img src="img/light-2.jpg" alt="light edit example, red outfit"></div><h4>pick this if</h4><ul class="plain"><li>you need a lot of content, like for a rollout</li><li>you like a natural, raw look</li><li>you don\'t need much retouching on skin or body</li></ul>'+
       '<h4>it won\'t fix</h4><ul class="plain no"><li>messy or studio backgrounds</li><li>stray hairs</li><li>wrinkles, lint, or fit</li><li>body shaping or slimming</li></ul></div>'+
@@ -681,8 +698,8 @@ body{word-spacing:.05em}
     quote:function(){
       var ty=type(),others=s.who==='personal'?['solo','plus']:isEc()?EC:['solo','essentials','elevated','full'];
       return back+'<div class="g-res"><div class="g-card" id="g-card"></div><div class="g-side">'+
-        (isEc()?'<div><h2>what you\'re getting.</h2><p class="g-note">clean, standard ecom on a plain background. no campaign or creative shots.</p><h3>every ecom edit includes</h3><ul class="plain"><li>color, plus light blemish and skin touch-ups</li><li>background cleanup</li><li>light wrinkle removal on the clothes</li></ul><button type="button" class="g-link" data-ec="0">want creative shots too? see brand packages &rarr;</button></div><div><h2>want every photo?</h2><div class="g-seg" role="group" aria-label="full gallery add-on"><button type="button" data-eg="0">just my edits</button><button type="button" data-eg="1">add the gallery<small id="g-egp"></small></button></div><p class="fine">every good photo with a light edit, on top of your ecom edits. $75 per hour of your shoot. background cleanup and wrinkle removal are only on your ecom edits.</p></div>':'<div><h2>your photos.</h2><div class="g-seg" role="group" aria-label="how your photos come back">'+[['edits','a few, perfected'],['gallery','light touch'],['both','both']].map(function(f){return '<button type="button" data-set="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><p class="fine" id="g-tip"></p></div>'+
-        '<div id="g-look"><h2>pick a look.</h2><div class="g-seg" role="group" aria-label="retouch style"><button type="button" data-look="flawless">flawless<small>smooth, perfect skin</small></button><button type="button" data-look="natural">natural<small>real skin texture</small></button></div></div>')+
+        (isEc()?'<div><h2>what you\'re getting.</h2><p class="g-note">clean, standard ecom on a plain background. no campaign or creative shots.</p><h3>every ecom edit includes</h3><ul class="plain"><li>color, plus light blemish and skin touch-ups</li><li>background cleanup</li><li>light wrinkle removal on the clothes</li></ul><button type="button" class="g-link" data-ec="0">want creative shots too? see brand packages &rarr;</button></div><div><h2>want every photo?</h2><p class="g-sm">choose one. your price updates.</p><div class="g-seg" role="group" aria-label="full gallery add-on"><button type="button" data-eg="0">just my edits</button><button type="button" data-eg="1">add the gallery<small id="g-egp"></small></button></div><p class="fine">every good photo with a light edit, on top of your ecom edits. $75 per hour of your shoot. background cleanup and wrinkle removal are only on your ecom edits.</p></div>':'<div><h2>your photos.</h2><p class="g-sm">choose one. your price updates.</p><div class="g-seg" role="group" aria-label="how your photos come back">'+[['edits','a few, perfected'],['gallery','light touch'],['both','both']].map(function(f){return '<button type="button" data-set="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><p class="fine" id="g-tip"></p></div>'+
+        '<div id="g-look"><h2>pick a look.</h2><p class="g-sm">choose one.</p><div class="g-seg" role="group" aria-label="retouch style"><button type="button" data-look="flawless">flawless<small>smooth, perfect skin</small></button><button type="button" data-look="natural">natural<small>real skin texture</small></button></div></div>')+
         '<div><h2><label for="g-note">add a note.</label></h2><textarea id="g-note" placeholder="your idea, date, or any questions">'+esc(s.note||'')+'</textarea><div class="acts"><a class="cta" id="g-send" href="mailto:booking@chadlawson.info">send it to chad <span aria-hidden="true">&rarr;</span></a><button type="button" class="cta alt" id="g-copy">copy it</button></div><p class="fine">opens an email to booking@chadlawson.info. nothing is booked yet.</p></div></div></div>'+
         '<h2 class="g-h">from my work.</h2><div class="g-ex">'+ty[2].map(function(i){return '<img src="img/'+i+'.jpg" alt="example from chad\'s work" loading="lazy">'}).join('')+'</div>'+
         '<h2 class="g-h">'+(s.who==='personal'?'the other option.':'other options.')+'</h2><div class="g-list" id="g-others" data-all="'+others.join()+'"></div>'}
@@ -707,7 +724,7 @@ body{word-spacing:.05em}
     document.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===s.fin)});
     document.querySelectorAll('[data-look]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===s.look)});
     if(isEc()){$('g-egp').textContent='+'+fmt(s.hrs*R.egallery);document.querySelectorAll('[data-eg]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.eg===(s.eg?1:0))})}else{$('g-tip').textContent=TIP[s.fin];$('g-look').hidden=s.fin==='gallery'}
-    var o=$('g-others');o.innerHTML=o.dataset.all.split(',').filter(function(k){return k!==s.pk||cu}).map(function(k){var x=PK[k];return row('data-pk="'+k+'"',x.name,(isEc()?x.ed+' photos, ':'')+hr(x.hrs)+(x.ast?', '+x.ast+(x.ast>1?' assistants':' assistant'):', just me')+(x.lt?', lighting tech':''),'<b class="price">'+fmt(priceOf(k))+'</b>')}).join('');
+    var o=$('g-others');o.innerHTML=o.dataset.all.split(',').filter(function(k){return k!==s.pk||cu}).map(function(k){var x=PK[k];return row('data-pk="'+k+'"',x.name,(isEc()?x.ed+' photos, ':'')+hr(x.hrs)+(x.ast?', '+x.ast+(x.ast>1?' assistants':' assistant'):', just me')+(x.lt?', lighting tech':''),'<b class="price">'+fmt(priceOf(k))+'</b>','switch')}).join('');
     msg();
   }
   function msg(){
