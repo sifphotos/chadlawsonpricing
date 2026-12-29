@@ -97,6 +97,18 @@
 .g-soon{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,88px);align-items:start}
 .g-soon img{width:100%;aspect-ratio:3/4;max-height:70vh;object-position:50% 20%;object-fit:cover}
 .g-soon .acts{margin-top:26px}
+.g-v-ecom .g-q{margin-bottom:18px}
+.g-v-ecom .g-hi{margin-bottom:10px;max-width:44em}
+.g-v-ecom .g-hi+.g-ecm{margin-top:24px}
+.g-ecm,.g-ecf{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.8vw,12px)}
+.g-ecm img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.g-ecf{margin:clamp(6px,.8vw,12px) 0 30px}
+.g-ecf img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid #ddd}
+.g-note{font-size:18px;line-height:1.4}
+.g-note+h3{font-size:18px;font-weight:700;margin:18px 0 4px}
+.g-link{all:unset;cursor:pointer;font-size:17px;padding:10px 0;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
+.g-link:hover{color:var(--rust)}
+.g-link:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 body{word-spacing:.05em}
 .nav{align-items:center}
 .g-ev{display:none}
@@ -138,6 +150,7 @@ body{word-spacing:.05em}
  .g-three .g-tile b{font-size:28px;margin-top:12px}
  .g-three .g-tile small{font-size:15px;margin-top:5px;line-height:1.35}
  .g-ex{grid-template-columns:1fr 1fr}
+ .g-ecm{grid-template-columns:1fr 1fr}
  .g-soon{grid-template-columns:1fr}
  .g-soon img{aspect-ratio:4/5;order:2}
 }
