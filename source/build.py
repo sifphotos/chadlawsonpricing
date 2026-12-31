@@ -102,7 +102,7 @@ ctx=dict(PACKS=packs_html,CMP=cmp_html,YN=yn_html,FAQ=faq_html,STEPS=steps_html,
  FLAWLESS=strip("flawless",len(glob.glob("../img/flawless-*.jpg")),"flawless finish examples"),NATURAL=strip("natural",len(glob.glob("../img/natural-*.jpg")),"natural finish examples"),
  GALLERY=strip("gallery",5,"light retouch examples, shot on location"),
  FIELDS=step("hrs","shoot time","1.5 hr minimum, half-hour steps",0.5)+step("ast","photo assistants","shoot time + 1 hr each. 1.5 hr sessions are solo",1)+tog("lt","lighting technician","$750 flat for the day")+step("ed","pro edits","$40 each, never a minimum",1)+tog("gal","full gallery","$150 per shoot hour")+tog("st","production studio","3,000 sq ft, $100 / hr")+tog("raw","every JPEG + RAW","flash drive at wrap, $1,000 flat"))
-ctx.update(GCSS=open("guide.css").read(),GUIDE=open("guide.html").read(),GJS=open("guide.js").read())
+ctx.update(GCSS=open("guide.css").read(),GUIDE=open("guide.html").read(),LJS=open("lead.js").read(),GJS=open("guide.js").read())
 for k,v in ctx.items(): T=T.replace("{{"+k+"}}",v)
 assert "{{" not in T and "\u2014" not in T
 open("../index.html","w").write(T); print(len(T))

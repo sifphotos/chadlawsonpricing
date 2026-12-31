@@ -170,3 +170,27 @@ body{word-spacing:.05em}
  .g-soon{grid-template-columns:1fr}
  .g-soon img{aspect-ratio:4/5;order:2}
 }
+/* first, a name and email */
+.g-who{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,5vw,90px);align-items:start}
+.g-who form{background:var(--tint);border:1px solid #d9d2cb;border-radius:12px;padding:clamp(18px,2.4vw,34px)}
+.g-who form p+p{margin-top:16px}
+.g-who label{display:block;font-weight:700;font-size:17px;letter-spacing:-.03em;margin-bottom:6px}
+.g-who input{width:100%;height:52px;border:1px solid #000;border-radius:0;padding:0 14px;font:inherit;font-size:18px;background:#fff;color:#000}
+.g-who input:focus-visible,.g-side textarea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.g-who button.g-btn{border:0;cursor:pointer;width:100%;margin-top:22px;font-family:inherit;min-height:52px}
+.g-who button.g-btn:hover{background:#8f2a16}
+.g-who button.g-btn:focus-visible{outline:2px solid #000;outline-offset:3px}
+.g-no{display:block;color:var(--rust);font-weight:700;font-size:15px}
+.g-no:not(:empty){margin-top:6px}
+.g-trap{position:absolute;left:-9999px}
+.g-ink{all:unset;cursor:pointer;text-decoration:underline}
+.g-ink:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.g-ok{font-size:17px!important;color:#000!important;font-weight:700}
+.g-ok a{text-decoration:underline}
+#sent:empty{display:none}
+.est-l{display:block;font-weight:700;font-size:20px;letter-spacing:-.03em;margin:22px 0 8px}
+#idea{width:100%;min-height:96px;border:1px solid #000;border-radius:0;padding:14px;font:inherit;font-size:17px;resize:vertical;background:#fff;color:#000}
+#idea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#sent{margin-top:16px}
+.cta:disabled{opacity:.6;cursor:default}
+@media (max-width:760px){.g-who{grid-template-columns:1fr}.g-who .g-q{margin-bottom:4px}}

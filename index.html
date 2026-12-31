@@ -410,6 +410,30 @@ body{word-spacing:.05em}
  .g-soon{grid-template-columns:1fr}
  .g-soon img{aspect-ratio:4/5;order:2}
 }
+/* first, a name and email */
+.g-who{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,5vw,90px);align-items:start}
+.g-who form{background:var(--tint);border:1px solid #d9d2cb;border-radius:12px;padding:clamp(18px,2.4vw,34px)}
+.g-who form p+p{margin-top:16px}
+.g-who label{display:block;font-weight:700;font-size:17px;letter-spacing:-.03em;margin-bottom:6px}
+.g-who input{width:100%;height:52px;border:1px solid #000;border-radius:0;padding:0 14px;font:inherit;font-size:18px;background:#fff;color:#000}
+.g-who input:focus-visible,.g-side textarea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.g-who button.g-btn{border:0;cursor:pointer;width:100%;margin-top:22px;font-family:inherit;min-height:52px}
+.g-who button.g-btn:hover{background:#8f2a16}
+.g-who button.g-btn:focus-visible{outline:2px solid #000;outline-offset:3px}
+.g-no{display:block;color:var(--rust);font-weight:700;font-size:15px}
+.g-no:not(:empty){margin-top:6px}
+.g-trap{position:absolute;left:-9999px}
+.g-ink{all:unset;cursor:pointer;text-decoration:underline}
+.g-ink:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.g-ok{font-size:17px!important;color:#000!important;font-weight:700}
+.g-ok a{text-decoration:underline}
+#sent:empty{display:none}
+.est-l{display:block;font-weight:700;font-size:20px;letter-spacing:-.03em;margin:22px 0 8px}
+#idea{width:100%;min-height:96px;border:1px solid #000;border-radius:0;padding:14px;font:inherit;font-size:17px;resize:vertical;background:#fff;color:#000}
+#idea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#sent{margin-top:16px}
+.cta:disabled{opacity:.6;cursor:default}
+@media (max-width:760px){.g-who{grid-template-columns:1fr}.g-who .g-q{margin-bottom:4px}}
 </style>
 </head>
 <body>
@@ -525,8 +549,10 @@ body{word-spacing:.05em}
         <h4>your estimate</h4>
         <ul class="ledger" id="lines"></ul>
         <div class="tot" aria-live="polite"><span>estimated total</span><b id="total"></b></div>
-        <div class="acts"><a class="cta" id="send" href="mailto:booking@chadlawson.info">send me this build <span aria-hidden="true">→</span></a><button type="button" class="cta alt" id="copy">copy it</button></div>
-        <p class="fine">an estimate from the rates on this page, before any travel, rush editing, or quoted extras. traveling to you starts at 4 hours. send it to booking@chadlawson.info and i'll confirm it with a written quote.</p>
+        <label class="est-l" for="idea">add a note.</label><textarea id="idea" maxlength="1500" placeholder="your idea, date, or any questions"></textarea>
+        <div class="acts"><button type="button" class="cta" id="send">send me this build <span aria-hidden="true">→</span></button><button type="button" class="cta alt" id="copy">copy it</button></div>
+        <p class="small" id="sent" role="status"></p>
+        <p class="fine">an estimate from the rates on this page, before any travel, rush editing, or quoted extras. traveling to you starts at 4 hours. send it and i'll confirm it with a written quote.</p>
       </div>
     </div>
     <h3 class="sub">the full menu.</h3>
@@ -626,6 +652,44 @@ body{word-spacing:.05em}
   </footer>
 </div>
 <script>
+// who is looking. first name, last name and email are asked once, kept on this device, and sent to chad's studio (book.clpcrm.app/lead).
+// if that address is ever down, the guide still opens and the quote falls back to a normal email.
+var lead=(function(){
+  var TO='https://book.clpcrm.app/lead',mem=null,seen={};
+  var id=function(){try{return crypto.randomUUID()}catch(e){var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=[].map.call(b,function(x){return (x+256).toString(16).slice(1)}).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}};
+  var who=function(){if(mem)return mem;try{var w=JSON.parse(localStorage.getItem('who'));if(w&&w.first&&w.last&&w.email)mem=w}catch(e){}return mem};
+  var keep=function(w){mem=w;try{w?localStorage.setItem('who',JSON.stringify(w)):localStorage.removeItem('who')}catch(e){}};
+  var post=function(body){var stop=window.AbortController?new AbortController():null,t=stop&&setTimeout(function(){stop.abort()},12000);
+    return fetch(TO,{method:'POST',mode:'cors',credentials:'omit',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:stop?stop.signal:undefined}).then(function(r){return r.json()}).then(function(r){clearTimeout(t);return r},function(){clearTimeout(t);return {ok:false}})};
+  var tell=function(){var w=who();if(!w||w.told)return;post({id:w.id,what:'looked',first:w.first,last:w.last,email:w.email,referenceCode:w.trap||''}).then(function(r){if(r.ok&&mem===w){w.told=1;keep(w)}})};
+  tell(); // tries again if it didn't get through last time
+  return {who:who,
+    enter:function(first,last,email,trap){keep({id:id(),first:first,last:last,email:email,trap:trap});tell()},
+    leave:function(){keep(null)},
+    // the same words sent twice are one quote
+    send:function(text){var w=who();if(!w)return Promise.resolve({ok:false});seen[text]=seen[text]||id();return post({id:seen[text],what:'sent',first:w.first,last:w.last,email:w.email,quote:text.slice(0,4000)})}
+  };
+})();
+// a "send" button, used by the guide and the custom build. it always leaves a way to email instead.
+function sender(b,note,text,mail){
+  var sent='',label=b.innerHTML,plain=note.innerHTML;
+  b.addEventListener('click',function(){
+    if(b.disabled)return;var t=text();b.disabled=true;b.textContent='sending...';
+    lead.send(t).then(function(r){
+      note.textContent='';
+      if(r.ok){sent=t;b.textContent='sent';note.textContent="got it, "+lead.who().first+". i'll write back to "+lead.who().email+" within 1 to 3 business days. nothing is booked yet.";note.classList.add('g-ok')}
+      else{b.disabled=false;b.innerHTML=label;note.classList.add('g-ok');note.appendChild(document.createTextNode((r.reason?r.reason.toLowerCase():"that didn't send.")+' '));var a=document.createElement('a');a.href=mail();a.textContent='email it to me instead';note.appendChild(a)}
+    });
+  });
+  return function(){if(sent&&text()!==sent){sent='';b.disabled=false;b.innerHTML=label;note.innerHTML=plain;note.classList.remove('g-ok')}}; // they changed something, so it can go again
+}
+// the "book ..." buttons and the address at the bottom open an email. chad gets a note, so they aren't counted as people who left.
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="mailto:booking@"]');if(!a||!a.closest('#all')||a.dataset.told||!lead.who())return;a.dataset.told=1;
+  lead.send('I tapped "'+a.textContent.replace(/[^\w@. ]/g,'').trim()+'" on your pricing page, and an email to you opened. Look for it in your inbox.');
+});
+</script>
+<script>
 (function(){
   var R={time:300,asst:25,light:750,edit:40,ecom:25,gallery:150,egallery:75};           // rates
   var PK={
@@ -656,7 +720,7 @@ body{word-spacing:.05em}
 
   var TIP={edits:'best in studio, or when the background, skin, and hair need to be perfect.',gallery:'best on location, when you want a lot of content and a natural look. backgrounds, stray hairs, and body shaping stay as shot.',both:'a lot of content, plus perfect versions of your favorites.'};
   var $=function(i){return document.getElementById(i)},main=$('g-main');
-  var s={},first=true;
+  var s={},first=true,fresh=null;
   var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var fmt=function(n){return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})},hr=function(n){return n+(n===1?' hour':' hours')};
   var type=function(){return TYPES[s.who].filter(function(t){return t[0]===s.type})[0]};
@@ -678,6 +742,10 @@ body{word-spacing:.05em}
   var row=function(attr,name,blurb,right,label){return '<button type="button" class="g-row" '+attr+'><span class="name">'+name+'</span>'+(blurb?'<span class="blurb">'+blurb+'</span>':'')+(right||'')+(label===0?'':'<span class="g-btn">'+(label||'choose')+ar+'</span>')+'</button>'};
 
   var V={
+    hello:function(){return '<div class="g-who"><div><p class="g-hi">hello, welcome to chad lawson\'s pricing guide.</p><h1 class="g-q">first, who are you?</h1></div><form id="g-who" novalidate>'+
+      [['first','first name','given-name','text'],['last','last name','family-name','text'],['email','email','email','email']].map(function(f){return '<p><label for="w-'+f[0]+'">'+f[1]+'</label><input id="w-'+f[0]+'" name="'+f[0]+'" type="'+f[3]+'" autocomplete="'+f[2]+'" maxlength="'+(f[0]==='email'?254:60)+'"'+(f[0]==='email'?' autocapitalize="none" spellcheck="false"':'')+' aria-describedby="w-'+f[0]+'-no"><span class="g-no" id="w-'+f[0]+'-no" role="alert"></span></p>'}).join('')+
+      '<p class="g-trap" aria-hidden="true"><label for="w-code">leave this empty</label><input id="w-code" name="referenceCode" tabindex="-1" autocomplete="off"></p>'+
+      '<button class="g-btn">show me pricing'+ar+'</button><p class="fine">i\'ll only use this to email you about working together.</p></form></div>'},
     start:function(){return '<p class="g-hi">hello, welcome to chad lawson\'s pricing guide. let\'s figure out the right package and pricing for you.</p><h1 class="g-q">what are we shooting?</h1><p class="g-one g-pre">choose personal or brand to see my premade packages for each.</p><div class="g-two">'+
       '<button type="button" class="g-tile" data-who="personal"><img src="img/personal-5.jpg" alt="" style="object-position:50% 0"><span class="g-cap"><b>personal shoot.</b><small>birthday, brand ambassador (savage x fenty, fashion nova + more), personal branding, portfolio</small><span class="g-btn">choose personal'+ar+'</span></span></button>'+
       '<button type="button" class="g-tile" data-who="brand"><img src="img/brand-4.jpg" alt="" style="object-position:50% 0"><span class="g-cap"><b>brand shoot.</b><small>brand campaign (fashion, hair, beauty + more), ecom, music artist</small><span class="g-btn">choose brand'+ar+'</span></span></button></div><p class="g-or"><a href="#custom">or build your own custom quote <span aria-hidden="true">&rarr;</span></a></p>'},
@@ -700,7 +768,7 @@ body{word-spacing:.05em}
       return back+'<div class="g-res"><div class="g-card" id="g-card"></div><div class="g-side">'+
         (isEc()?'<div><h2>what you\'re getting.</h2><p class="g-note">clean, standard ecom on a plain background. no campaign or creative shots.</p><h3>every ecom edit includes</h3><ul class="plain"><li>color, plus light blemish and skin touch-ups</li><li>background cleanup</li><li>light wrinkle removal on the clothes</li></ul><button type="button" class="g-link" data-ec="0">want creative shots too? see brand packages &rarr;</button></div><div><h2>want every photo?</h2><p class="g-sm">choose one. your price updates.</p><div class="g-seg" role="group" aria-label="full gallery add-on"><button type="button" data-eg="0">just my edits</button><button type="button" data-eg="1">add the gallery<small id="g-egp"></small></button></div><p class="fine">every good photo with a light edit, on top of your ecom edits. $75 per hour of your shoot. background cleanup and wrinkle removal are only on your ecom edits.</p></div>':'<div><h2>your photos.</h2><p class="g-sm">choose one. your price updates.</p><div class="g-seg" role="group" aria-label="how your photos come back">'+[['edits','a few, perfected'],['gallery','light touch'],['both','both']].map(function(f){return '<button type="button" data-set="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><p class="fine" id="g-tip"></p></div>'+
         '<div id="g-look"><h2>pick a look.</h2><p class="g-sm">choose one.</p><div class="g-seg" role="group" aria-label="retouch style"><button type="button" data-look="flawless">flawless<small>smooth, perfect skin</small></button><button type="button" data-look="natural">natural<small>real skin texture</small></button></div></div>')+
-        '<div><h2><label for="g-note">add a note.</label></h2><textarea id="g-note" placeholder="your idea, date, or any questions">'+esc(s.note||'')+'</textarea><div class="acts"><a class="cta" id="g-send" href="mailto:booking@chadlawson.info">send it to chad <span aria-hidden="true">&rarr;</span></a><button type="button" class="cta alt" id="g-copy">copy it</button></div><p class="fine">opens an email to booking@chadlawson.info. nothing is booked yet.</p></div></div></div>'+
+        '<div><h2><label for="g-note">add a note.</label></h2><textarea id="g-note" maxlength="1500" placeholder="your idea, date, or any questions">'+esc(s.note||'')+'</textarea><div class="acts"><button type="button" class="cta" id="g-send">send it to chad <span aria-hidden="true">&rarr;</span></button><button type="button" class="cta alt" id="g-copy">copy it</button></div><p class="fine" id="g-sent" role="status">goes straight to me from '+esc(lead.who().email)+'. <button type="button" class="g-ink" data-notme>not you?</button> nothing is booked yet.</p></div></div></div>'+
         '<h2 class="g-h">from my work.</h2><div class="g-ex">'+ty[2].map(function(i){return '<img src="img/'+i+'.jpg" alt="example from chad\'s work" loading="lazy">'}).join('')+'</div>'+
         '<h2 class="g-h">'+(s.who==='personal'?'the other option.':'other options.')+'</h2><div class="g-list" id="g-others" data-all="'+others.join()+'"></div>'}
   };
@@ -730,27 +798,38 @@ body{word-spacing:.05em}
   function msg(){
     var q=quote(),cu=custom(),t=type();
     s.text='Hey Chad, here is what I picked from your pricing guide:\n\n'+(s.who==='personal'?'Personal shoot: ':'Brand shoot: ')+t[1].replace(/\.$/,'')+(s.type==='ecom'?(s.mix?' (with creative shots too)':' (standard ecom only)'):'')+'\nPackage: '+(cu?'custom, started from ':'')+PK[s.pk].name.replace(/\.$/,'')+(s.fin!=='gallery'&&s.look?'\nRetouch look: '+s.look:'')+(s.unsure?"\n(I wasn't sure about the size)":'')+'\n\n'+q.L.map(function(l){return '- '+l[0]+' ('+l[1]+'): '+fmt(l[2])}).join('\n')+'\nEstimated total: '+fmt(q.t)+'\n\nMy note: '+(s.note||'')+'\n';
-    $('g-send').href='mailto:booking@chadlawson.info?subject='+encodeURIComponent('My shoot: '+t[1].replace(/\.$/,''))+'&body='+encodeURIComponent(s.text);
+    s.mail='mailto:booking@chadlawson.info?subject='+encodeURIComponent('My shoot: '+t[1].replace(/\.$/,''))+'&body='+encodeURIComponent(s.text);
+    if(fresh)fresh();
   }
   var NEED={start:[],type:['who'],maternity:['who'],ecom:['who','type'],size:['who','type'],photos:['who','type','pk'],quote:['who','type','pk','fin']};
   function render(){
-    var h=location.hash.slice(1)||'start',isAll=!V[h];
-    if(!isAll&&NEED[h].some(function(k){return !s[k]})){location.replace('#start');return}
+    var h=location.hash.slice(1)||'start';if(!lead.who()||h==='hello')h=lead.who()?'start':'hello'; // asked once, whatever page they came in on
+    var isAll=!V[h];
+    if(!isAll&&h!=='hello'&&NEED[h].some(function(k){return !s[k]})){location.replace('#start');return}
     $('guide').hidden=isAll;$('all').hidden=!isAll;$('all').classList.toggle('solo',h==='custom');
     if(isAll){if(h==='everything'||h==='custom')scrollTo(0,0);else{var el=$(h);if(el&&!el.classList.contains('item'))el.scrollIntoView()}first=false;return}
     if(h==='start')s={};
-    $('g-over').hidden=h==='start';$('guide').classList.toggle('deep',h!=='start');$('g-all').hidden=s.who==='personal';
+    $('g-over').hidden=h==='start'||h==='hello';$('guide').classList.toggle('deep',h!=='start');$('g-all').hidden=s.who==='personal'||h==='hello';
     main.innerHTML='<div class="g-in g-v-'+h+'">'+V[h]()+'</div>';
-    if(h==='quote')card();
+    fresh=null;if(h==='quote'){card();fresh=sender($('g-send'),$('g-sent'),function(){return s.text},function(){return s.mail})}
+    if(h==='hello')$('g-who').addEventListener('submit',enter);
     main.querySelectorAll('.g-ct').forEach(function(c){var t=c.parentNode.querySelector('.g-track');t.addEventListener('scroll',function(){if(t.clientWidth)c.textContent=Math.round(t.scrollLeft/t.clientWidth)+1+' / '+t.children.length})});
     scrollTo(0,0); if(!first)main.focus({preventScroll:true}); first=false;
   }
   function go(h){location.hash=h}
+  function enter(e){
+    e.preventDefault();var f=e.target,bad=null,v={};
+    ['first','last','email'].forEach(function(k){var x=f.elements[k],t=v[k]=x.value.trim(),no=!t?'please fill this in.':/[<>]/.test(t)?'please use plain words.':k==='email'&&!/^[^\s@,;:<>()"\\]+@[a-z\d-]+(\.[a-z\d-]+)*\.[a-z][a-z\d-]+$/i.test(t)?"this email doesn't look right.":'';
+      $('w-'+k+'-no').textContent=no;x.setAttribute('aria-invalid',!!no);if(no&&!bad)bad=x});
+    if(bad){bad.focus();return}
+    lead.enter(v.first,v.last,v.email,f.elements.referenceCode.value);render();
+  }
   main.addEventListener('click',function(e){
     var b=e.target.closest('button');
     if(!b&&e.target.matches('.g-track img'))b=e.target.closest('.g-tile').querySelector('.g-pick');
     if(!b)return;var d=b.dataset;
-    if('back' in d)history.back();
+    if('notme' in d){lead.leave();render()}
+    else if('back' in d)history.back();
     else if(d.sl){var t=b.parentNode.querySelector('.g-track'),n=t.children.length,k=(Math.round(t.scrollLeft/t.clientWidth)+ +d.sl+n)%n;t.scrollTo({left:k*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
     else if(d.who){s.who=d.who;go('type')}
     else if(d.type){s.type=d.type;s.mix=0;s.eg=0;s.pk='';go(d.type==='maternity'||d.type==='ecom'?d.type:'size')}
@@ -810,6 +889,7 @@ body{word-spacing:.05em}
   var s={hrs:2,ast:1,ed:8,lt:0,gal:0,st:0,raw:0},text='';
   var fmt=function(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:2})};
   var hr=function(n){return n+(n===1?' hr':' hrs')};
+  var fresh=sender($('send'),$('sent'),function(){return text},function(){return 'mailto:booking@chadlawson.info?subject='+encodeURIComponent('Custom shoot build')+'&body='+encodeURIComponent(text)});
   function render(){
     s.hrs=Math.max(1.5,Math.min(12,s.hrs)); s.ast=s.hrs<2?0:Math.max(0,Math.min(4,s.ast)); s.ed=Math.max(0,Math.min(200,s.ed));
     $('o-hrs').textContent=hr(s.hrs);$('o-ast').textContent=s.ast;$('o-ed').textContent=s.ed;
@@ -830,12 +910,13 @@ body{word-spacing:.05em}
     if(s.ast&&s.hrs>=3)rows.push(['digi cam bts photos + 4k bts footage','shot by your assistant, on your drive at wrap','included']);
     rows.forEach(function(r){var li=document.createElement('li'),a=document.createElement('span'),m=document.createElement('small'),b=document.createElement('b');a.textContent=r[0];m.textContent=r[1];a.appendChild(m);b.textContent=r[2];li.append(a,b);ul.appendChild(li)});
     $('total').textContent=fmt(t);
-    text='Hey Chad, here is the shoot I built from your pricing page:\n\n'+L.map(function(l){return '- '+l[0]+' ('+l[1]+'): '+fmt(l[2])}).join('\n')+'\n\nEstimated total: '+fmt(t)+'\n\nDate: \nIdea: \n';
-    $('send').href='mailto:booking@chadlawson.info?subject='+encodeURIComponent('Custom shoot build')+'&body='+encodeURIComponent(text);
+    text='Hey Chad, here is the shoot I built from your pricing page:\n\n'+L.map(function(l){return '- '+l[0]+' ('+l[1]+'): '+fmt(l[2])}).join('\n')+'\n\nEstimated total: '+fmt(t)+($('idea').value.trim()?'\n\nMy note: '+$('idea').value.trim():'')+'\n';
+    fresh();
   }
   document.querySelectorAll('.step button').forEach(function(b){b.addEventListener('click',function(){s[b.dataset.k]+=+b.dataset.d;render()})});
   document.querySelectorAll('.tog').forEach(function(b){b.addEventListener('click',function(){s[b.dataset.t]=s[b.dataset.t]?0:1;render()})});
   $('presets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.p.split(',').map(Number);['hrs','ast','ed','lt','gal','st','raw'].forEach(function(k,i){s[k]=v[i]});render()});
+  $('idea').addEventListener('input',render);
   $('copy').addEventListener('click',function(){var b=this;function done(t){b.textContent=t;setTimeout(function(){b.textContent='copy it'},1800)}
     try{navigator.clipboard.writeText(text).then(function(){done('copied')},function(){done("couldn't copy")})}catch(e){done("couldn't copy")}});
   render();
